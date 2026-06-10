@@ -105,6 +105,60 @@ All input/output types (`InvoiceInput`, `CreditNoteInput`, `LineItem`, `ParsedDo
 
 Lines are aggregated into `TaxSubtotal` groups by `(vatCategory, vatRate)`. Default category is `S` (standard rate); override per line with `vatCategory`.
 
+## Integrating Peppol into your app
+
+Sending a Peppol invoice has three layers. This library owns the hardest one —
+the **document** — and plugs into the rest:
+
+| Layer | Responsibility | This library |
+|-------|----------------|:------------:|
+| 1. Document | Build valid BIS 3.0 UBL / parse inbound UBL | ✅ |
+| 2. Validation | Check against the official Peppol BIS rules (Schematron) | ⚠️ external (roadmap) |
+| 3. Transport | Actually send/receive over the Peppol network | ❌ use an Access Point |
+
+### Outbound: generate → (validate) → send via an Access Point
+
+You still need a **registered Peppol Access Point** (e.g. Storecove, Peppyrus,
+Tradeshift, …) to put a document on the network. This library produces the XML the
+Access Point expects:
+
+```ts
+import { generateInvoice } from "peppol-bis-billing";
+
+const ubl = generateInvoice(invoiceInput); // BIS 3.0 UBL string
+
+// Optional but recommended before go-live: validate the XML against the official
+// Peppol BIS rules (https://docs.peppol.eu/poacc/billing/3.0/). Do this in CI.
+
+// Hand the XML to your Access Point provider. Shape varies per provider:
+await fetch("https://api.your-access-point.example/v1/documents", {
+  method: "POST",
+  headers: { Authorization: `Bearer ${process.env.AP_API_KEY}`, "Content-Type": "application/xml" },
+  body: ubl,
+});
+```
+
+### Inbound: receive webhook → parse → store
+
+When your Access Point pushes an inbound document (usually a webhook with the raw
+UBL), parse it into a typed object:
+
+```ts
+import { parseUbl } from "peppol-bis-billing";
+
+app.post("/webhooks/peppol", (req, res) => {
+  const result = parseUbl(req.body.xml);
+  if (!result.ok) return res.status(422).json({ error: result.error });
+
+  const { documentId, supplier, totals } = result.document;
+  // persist result.document, mark it for review, etc.
+  res.sendStatus(200);
+});
+```
+
+See [`examples/`](examples) for runnable scripts. This is exactly how the library is
+used in production: the app builds the XML, the Access Point handles transport.
+
 ## Development
 
 ```bash

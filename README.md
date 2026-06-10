@@ -2,6 +2,8 @@
 
 Generate and parse **Peppol BIS Billing 3.0** (UBL 2.1, EN 16931) invoices and credit notes. Framework-agnostic, fully typed, zero runtime configuration.
 
+[![npm version](https://img.shields.io/npm/v/peppol-bis-billing.svg)](https://www.npmjs.com/package/peppol-bis-billing)
+[![npm downloads](https://img.shields.io/npm/dm/peppol-bis-billing.svg)](https://www.npmjs.com/package/peppol-bis-billing)
 [![CI](https://github.com/alpha-service/peppol-billing/actions/workflows/ci.yml/badge.svg)](https://github.com/alpha-service/peppol-billing/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](tsconfig.json)

@@ -1,5 +1,5 @@
 {
-  "name": "peppol-billing",
+  "name": "peppol-bis-billing",
   "version": "0.1.0",
   "description": "Generate and parse Peppol BIS Billing 3.0 (UBL 2.1, EN 16931) invoices and credit notes. Framework-agnostic, typed, zero runtime config.",
   "keywords": [

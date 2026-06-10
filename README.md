@@ -1,4 +1,4 @@
-# peppol-billing
+# peppol-bis-billing
 
 Generate and parse **Peppol BIS Billing 3.0** (UBL 2.1, EN 16931) invoices and credit notes. Framework-agnostic, fully typed, zero runtime configuration.
 
@@ -20,13 +20,13 @@ From **2026**, structured e-invoicing (Peppol) is becoming mandatory for B2B in 
 ## Install
 
 ```bash
-npm install peppol-billing
+npm install peppol-bis-billing
 ```
 
 ## Quick start
 
 ```ts
-import { generateInvoice, parseUbl } from "peppol-billing";
+import { generateInvoice, parseUbl } from "peppol-bis-billing";
 
 const xml = generateInvoice({
   number: "INV-2026-001",
@@ -59,7 +59,7 @@ if (result.ok) {
 ### Credit notes
 
 ```ts
-import { generateCreditNote } from "peppol-billing";
+import { generateCreditNote } from "peppol-bis-billing";
 
 const xml = generateCreditNote({
   number: "CN-2026-001",
@@ -74,7 +74,7 @@ const xml = generateCreditNote({
 ### Participant IDs
 
 ```ts
-import { belgianVatToParticipantId, parseParticipantId } from "peppol-billing";
+import { belgianVatToParticipantId, parseParticipantId } from "peppol-bis-billing";
 
 belgianVatToParticipantId("BE 1028.386.674"); // "0208:1028386674"
 parseParticipantId("0208:1028386674");        // { scheme: "0208", value: "1028386674" }

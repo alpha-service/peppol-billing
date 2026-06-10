@@ -1,0 +1,56 @@
+{
+  "name": "peppol-billing",
+  "version": "0.1.0",
+  "description": "Generate and parse Peppol BIS Billing 3.0 (UBL 2.1, EN 16931) invoices and credit notes. Framework-agnostic, typed, zero runtime config.",
+  "keywords": [
+    "peppol",
+    "ubl",
+    "invoice",
+    "e-invoicing",
+    "en16931",
+    "bis-billing",
+    "credit-note",
+    "electronic-invoice",
+    "vat",
+    "belgium"
+  ],
+  "license": "MIT",
+  "author": "avtury",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alpha-service/peppol-billing.git"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}
